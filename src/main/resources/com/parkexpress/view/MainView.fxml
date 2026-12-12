@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="640.0" prefWidth="1060.0" stylesheets="@../css/styles.css"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.parkexpress.controller.MainController">
+
+    <top>
+        <VBox spacing="12.0" styleClass="header-panel">
+            <padding>
+                <Insets bottom="16.0" left="20.0" right="20.0" top="16.0"/>
+            </padding>
+            <HBox alignment="CENTER_LEFT" spacing="16.0">
+                <Label styleClass="app-title" text="ParkExpress - Control de Estacionamiento"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblCuposAutos" styleClass="badge-cupo" text="Automóviles activos: 0 / 20"/>
+                <Label fx:id="lblCuposMotos" styleClass="badge-cupo" text="Motocicletas activas: 0 / 10"/>
+            </HBox>
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+                <Label styleClass="label-light" text="Búsqueda en tiempo real:"/>
+                <TextField fx:id="txtBuscar" prefWidth="340.0" promptText="Filtrar por ticket, patente, cliente, RUT o estado..."/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button onAction="#handleGestionarClientes" styleClass="btn-secondary" text="Gestionar Clientes"/>
+                <Button onAction="#handleNuevoVehiculo" styleClass="btn-primary" text="+ Nuevo Ingreso"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="10.0">
+            <padding>
+                <Insets bottom="12.0" left="20.0" right="20.0" top="12.0"/>
+            </padding>
+            <TableView fx:id="tablaVehiculos" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colTicket" prefWidth="90.0" text="Ticket"/>
+                    <TableColumn fx:id="colTipo" prefWidth="105.0" text="Tipo"/>
+                    <TableColumn fx:id="colPatente" prefWidth="95.0" text="Patente"/>
+                    <TableColumn fx:id="colDetalle" prefWidth="175.0" text="Características"/>
+                    <TableColumn fx:id="colCliente" prefWidth="210.0" text="Cliente Responsable"/>
+                    <TableColumn fx:id="colHoras" prefWidth="65.0" text="Horas"/>
+                    <TableColumn fx:id="colEstado" prefWidth="105.0" text="Estado"/>
+                    <TableColumn fx:id="colConvenio" prefWidth="85.0" text="Convenio"/>
+                    <TableColumn fx:id="colTotal" prefWidth="90.0" text="Total"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="footer-panel">
+            <padding>
+                <Insets bottom="14.0" left="20.0" right="20.0" top="10.0"/>
+            </padding>
+            <Button onAction="#handleEditarVehiculo" styleClass="btn-action" text="Editar Datos"/>
+            <Button onAction="#handleAvanzarEstado" styleClass="btn-action" text="Avanzar Estado"/>
+            <Button onAction="#handleExtenderEstadia" styleClass="btn-action" text="Extender Estadía"/>
+            <Button onAction="#handleAplicarConvenio" styleClass="btn-action" text="Aplicar Convenio (10%)"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button onAction="#handleEliminarVehiculo" styleClass="btn-danger" text="Eliminar Registro"/>
+        </HBox>
+    </bottom>
+</BorderPane>
